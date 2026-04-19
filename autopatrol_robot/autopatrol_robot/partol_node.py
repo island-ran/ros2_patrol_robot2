@@ -26,21 +26,23 @@ class PartolNode(BasicNavigator):   #继承 BasicNavigator
 
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
+
         self.speech_client_ = self.create_client(SpeechText, 'speech_text')
+
         self.cv_bridge = CvBridge()
         self.latest_img = None
         self.img_sub = self.create_subscription(Image,'/camera_sensor/image_raw', self.img_callback,1)
 
     
     def img_callback(self,msg):
-        self.latest_img = msg
+        self.latest_img = msg   # 一直传入图像
 
 
     def record_img(self):
         if self.latest_img is not None:
             pose = self.get_current_pose()
-            cv_image = self.cv_bridge.imgmsg_to_cv2(self.latest_img)
-            cv2.imwrite(f'{self.img_save_path}img_{pose.translation.x:3.2f}_{pose.translation.y:3.2f}.png',cv_image)
+            cv_image = self.cv_bridge.imgmsg_to_cv2(self.latest_img)    # 把 ROS2 消息格式转换为 opencv 能看懂的格式
+            cv2.imwrite(f'{self.img_save_path}img_{pose.translation.x:3.2f}_{pose.translation.y:3.2f}.png',cv_image)    # 保存这个时刻的图像，并命名 img_x_y.png
 
 
     def get_pose_by_xyyaw(self, x, y, yaw):
