@@ -285,8 +285,8 @@ planner_server:
     planner_plugins: ["GridBased"]
     # 规划器配置
     GridBased:
-      plugin: "nav2_custom_planner/CustomPlanner"
-      interpolation_resolution: 0.1
+      plugin: "nav2_custom_planner/AStarPlanner"
+      allow_unknown: False
 
 smoother_server:
   ros__parameters:

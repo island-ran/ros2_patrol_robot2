@@ -27,7 +27,9 @@ include_directories(include)
 # 定义库名称
 set(library_name ${PROJECT_NAME}_plugin)
 # 创建共享库
-add_library(${library_name} SHARED  src/nav2_custom_planner.cpp)
+add_library(${library_name} SHARED  src/nav2_custom_planner.cpp src/astar_planner.cpp)
+
+
 # 指定库的依赖关系
 ament_target_dependencies(${library_name} nav2_core pluginlib)
 # 安装库文件到指定目录
