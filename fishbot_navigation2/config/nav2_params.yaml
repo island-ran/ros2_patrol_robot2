@@ -285,6 +285,7 @@ planner_server:
     planner_plugins: ["GridBased"]
     # 规划器配置
     GridBased:
+      # plugin: "nav2_navfn_planner::NavfnPlanner"
       plugin: "nav2_custom_planner/AStarPlanner"
       allow_unknown: False
 
